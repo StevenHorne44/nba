@@ -1,9 +1,23 @@
+interface SeasonStats {
+  stats: string[]
+}
+
+interface StatCategory {
+  name: string
+  names: string[]
+  statistics?: SeasonStats[]
+}
+
+interface PlayerStatsResponse {
+  categories?: StatCategory[]
+}
+
 export async function getPlayerStats(athleteId: string) {
   try {
     const response = await fetch(`http://127.0.0.1:5000/api/player-stats/${athleteId}`);
-    const data = await response.json();
+    const data: PlayerStatsResponse =  await response.json();
 
-    const averagesCategory = data.categories?.find((c: any) => c.name === "averages");
+    const averagesCategory = data.categories?.find((c: StatCategory) => c.name === "averages");
     if (!averagesCategory) return { ppg: 0, rpg: 0, apg: 0 };
 
     const names: string[] = averagesCategory.names;
