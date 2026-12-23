@@ -6,6 +6,7 @@ import TeamSelection from './TeamSelection.tsx';
 import PlayerSelector from './PlayerSelector.tsx';
 import type { Player } from './types.tsx';
 import { useState } from 'react';
+import { DragDropProvider } from '@dnd-kit/react';
 
 export default function App() {
   
@@ -24,7 +25,29 @@ export default function App() {
 
 
   return (
-    <>
+    <DragDropProvider
+  onDragEnd={(event) => {
+    if (event.canceled) return;
+
+    const { source, target } = event.operation;
+    if (!source || !target) return;
+
+    const draggedPlayer = source.data?.player as Player | undefined;
+    const slotIndex = target.data?.index as number | undefined;
+
+    if (draggedPlayer && typeof slotIndex === "number") {
+      if (selectedPlayers.some((p) => p?.fullname === draggedPlayer.fullname)) {
+        return;
+      }
+
+      setSelectedPlayers((prev) => {
+        const updated = [...prev];
+        updated[slotIndex] = draggedPlayer;
+        return updated;
+      });
+    }
+  }}
+>
       <div className='container' >
         <Title />
         <TeamSelection selectedPlayers={selectedPlayers} setSelectedPlayers={setSelectedPlayers} removePlayer={removePlayer}/> 
@@ -32,7 +55,7 @@ export default function App() {
         <Footer/>
 
       </div>
-    </>
+    </DragDropProvider>
   )
 }
 

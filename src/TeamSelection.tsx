@@ -4,12 +4,39 @@ import type { Player, MadeTeam } from "./types";
 import { getAllTeams, createTeam, updateTeam, deleteTeam } from "./getAllTeams";
 import { useState, useEffect } from "react";
 import TeamTotals from "./TeamTotals";
+import { useDroppable } from "@dnd-kit/react";
 
 interface TeamSelectionProps {
   selectedPlayers: (Player | null)[];
   setSelectedPlayers: React.Dispatch<React.SetStateAction<(Player | null)[]>>;
   removePlayer: (index: number) => void;
 }
+
+function DroppableSlot({
+  index,
+  children,
+}: {
+  index: number;
+  children: React.ReactNode;
+}) {
+  const { ref, isDropTarget } = useDroppable({
+    id: `slot-${index}`,
+    data: { index },
+  });
+
+  return (
+    <div
+      ref={ref}
+      style={{
+        outline: isDropTarget ? "4px solid black" : undefined,
+        borderRadius: "8px",
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
 
 export default function TeamSelection({selectedPlayers, setSelectedPlayers, removePlayer,}: TeamSelectionProps) {
   
@@ -153,7 +180,9 @@ export default function TeamSelection({selectedPlayers, setSelectedPlayers, remo
 
       <div className="team-select">
         {selectedPlayers.map((player, idx) => (
-          <PlayerSelect key={idx} player={player} onDelete={() => removePlayer(idx)} />
+          <DroppableSlot key={idx} index={idx }>
+            <PlayerSelect key={idx} player={player} onDelete={() => removePlayer(idx)} />
+          </DroppableSlot>
         ))}
 
 
