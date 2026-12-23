@@ -1,5 +1,3 @@
-import './App.css'
-
 interface SearchBarProps {
     search: string;
     setSearch: (value: string) => void;
@@ -8,9 +6,9 @@ interface SearchBarProps {
 export default function SearchBar({ search, setSearch }: SearchBarProps) {
 
     return (
-        <div>
+        <div className="w-full">
             <input
-            className='search-bar'
+            className="w-full rounded border border-gray-300 bg-white px-3 py-2 text-lg text-gray-900"
                 value={search}
                 placeholder="Search for team..."
                 onChange={e => setSearch(e.target.value)}

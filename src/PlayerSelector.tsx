@@ -1,4 +1,3 @@
-import "./App.css";
 import SearchBar from "./SearchBar";
 import { useState, useEffect } from "react";
 import { callEspn } from "./callEspn";
@@ -51,11 +50,11 @@ export default function PlayerSelector({ selectedPlayers, setSelectedPlayers }: 
     }
 
     return (
-        <div className="player-selector">
-            <h3 className="player-selector-header">Player Selector </h3>
-            <div className="player-selector-filter">
+        <section className="m-4 mt-2 grid min-h-0 flex-1 grid-cols-[minmax(10rem,1fr)_minmax(0,3fr)] grid-rows-[3rem_minmax(0,1fr)] overflow-hidden rounded-xl border-[3px] border-black bg-blue-600 p-4 text-white">
+            <h3 className="col-span-2 m-0 text-lg font-semibold">Player Selector</h3>
+            <div className="flex min-h-0 flex-col overflow-hidden">
                 <SearchBar search={search} setSearch={setSearch} />
-                <h4>NBA Teams</h4>
+                <h4 className="my-2">NBA Teams</h4>
                 <TeamList
                     teamNames={teamNames}
                     search={search}
@@ -63,22 +62,17 @@ export default function PlayerSelector({ selectedPlayers, setSelectedPlayers }: 
                 />
 
             </div>
-            <div className="player-selector-select">
-                <div>
-                    {playerDetails.length > 0 && (
-                        <div>
-                            <TeamRoster
-                                playerDetails={playerDetails.map((p) => ({
-                                    ...p,
-                                    isPlayerSelected: selectedPlayers.some((sp) => sp?.fullname === p.fullname),
-                                }))}
-                                /// for each we set isPlayerSelected if in selectedPlayers.
-                                onAddPlayer={handleAddPlayer}
-                            />
-                        </div>
-                    )}
-                </div>
+            <div className="min-h-0 min-w-0 overflow-hidden">
+                {playerDetails.length > 0 && (
+                    <TeamRoster
+                        playerDetails={playerDetails.map((p) => ({
+                            ...p,
+                            isPlayerSelected: selectedPlayers.some((sp) => sp?.fullname === p.fullname),
+                        }))}
+                        onAddPlayer={handleAddPlayer}
+                    />
+                )}
             </div>
-        </div>
+        </section>
     );
 }

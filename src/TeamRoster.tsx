@@ -1,5 +1,4 @@
 import type { Player } from "./types";
-import './App.css'
 import blankPerson from './images/blank-person.png'
 import { useDraggable } from "@dnd-kit/react";
 
@@ -23,16 +22,13 @@ function PlayerRow({ player, onAddPlayer}: PlayerRowProps) {
   return (
     <tr
       ref={ref}
-      style={{
-        backgroundColor: player.isPlayerSelected ? 'black' : undefined,
-        color: player.isPlayerSelected ? 'white' : undefined,
-      }}
+      className={player.isPlayerSelected ? "bg-black text-white" : ""}
     >
       <td>
         {player.faceimg ? (
-          <img src={player.faceimg} alt={player.fullname} className="player-icon" />
+          <img src={player.faceimg} alt={player.fullname} className="h-10 w-10 rounded-full object-cover" />
         ) : (
-          <img src={blankPerson} className="player-icon" />
+          <img src={blankPerson} alt="" className="h-10 w-10 rounded-full object-cover" />
         )}
       </td>
       <td>{player.fullname}</td>
@@ -45,13 +41,14 @@ function PlayerRow({ player, onAddPlayer}: PlayerRowProps) {
       <td>{player.rpg || '-'}</td>
       <td>
         <button
+          className="rounded px-2 py-1 text-gray-900 hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50"
           onClick={() => onAddPlayer?.(player)}
           disabled={player.isPlayerSelected}
         >
           {player.isPlayerSelected ? (
-            <span className="material-icons delete-button">done</span>
+            <span className="material-icons">done</span>
           ) : (
-            <span className="material-icons delete-button">add</span>
+            <span className="material-icons">add</span>
           )}
         </button>
       </td>
@@ -61,27 +58,27 @@ function PlayerRow({ player, onAddPlayer}: PlayerRowProps) {
 
 export default function TeamRoster({ playerDetails, onAddPlayer }: TeamRosterProps) {
   return (
-    <div >
-      <table className="team-roster" >
-        <thead>
+    <div className="h-full w-full overflow-auto">
+      <table className="min-w-[720px] w-full table-fixed border-collapse text-center text-sm">
+        <thead className="sticky top-0 bg-blue-600 text-white">
           <tr>
-            <th></th>
-            <th>Full Name</th>
-            <th>Height</th>
-            <th>Weight</th>
-            <th>Jersey</th>
-            <th>Position</th>
-            <th> PPG</th>
-            <th> APG</th>
-            <th> RPG</th>
-            <th>Add</th>
+            <th className="p-2"></th>
+            <th className="p-2">Full Name</th>
+            <th className="p-2">Height</th>
+            <th className="p-2">Weight</th>
+            <th className="p-2">Jersey</th>
+            <th className="p-2">Position</th>
+            <th className="p-2">PPG</th>
+            <th className="p-2">APG</th>
+            <th className="p-2">RPG</th>
+            <th className="p-2">Add</th>
           </tr>
         </thead>
         <tbody>
           {playerDetails.map((player) => (
             <PlayerRow
               key={player.fullname}
-              player ={player}
+              player={player}
               onAddPlayer={onAddPlayer}
             />
           ))}

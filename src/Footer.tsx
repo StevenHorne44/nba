@@ -1,14 +1,12 @@
-import './App.css'
-
-export default function Footer({}) {
+export default function Footer() {
 
     return (
 
-        <div className='footer' > 
+        <footer className="mt-auto flex h-10 shrink-0 items-center justify-center bg-black text-white">
         
             <h4> © 2025 All Rights Reserved</h4>
         
-        </div>
+        </footer>
     )
 
 }

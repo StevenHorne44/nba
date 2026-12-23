@@ -1,5 +1,4 @@
 
-import './App.css'
 import Title from './Title.tsx'
 import Footer from './Footer.tsx';
 import TeamSelection from './TeamSelection.tsx';
@@ -48,7 +47,7 @@ export default function App() {
     }
   }}
 >
-      <div className='container' >
+      <div className="flex h-dvh w-full flex-col overflow-hidden">
         <Title />
         <TeamSelection selectedPlayers={selectedPlayers} setSelectedPlayers={setSelectedPlayers} removePlayer={removePlayer}/> 
         <PlayerSelector selectedPlayers={selectedPlayers} setSelectedPlayers={setSelectedPlayers}/>

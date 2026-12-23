@@ -1,5 +1,4 @@
 import type { Player } from "./types";
-import "./App.css";
 
 interface TeamTotalsProps {
     selectedPlayers: (Player | null)[];
@@ -18,11 +17,11 @@ export default function TeamTotals({ selectedPlayers }: TeamTotalsProps) {
   );
 
     return (    
-        <div>
-            <h4> Team Totals </h4>
-            <p> PPG: {totals.ppg.toFixed(1)} </p>
-            <p> RPG: {totals.rpg.toFixed(1)} </p>
-            <p> APG: {totals.apg.toFixed(1)} </p>
+        <div className="min-w-28 rounded-lg bg-white p-3 text-gray-900">
+            <h4 className="m-0 mb-2 font-bold">Team Totals</h4>
+            <p className="my-1">PPG: {totals.ppg.toFixed(1)}</p>
+            <p className="my-1">RPG: {totals.rpg.toFixed(1)}</p>
+            <p className="my-1">APG: {totals.apg.toFixed(1)}</p>
         </div>
     );
 }

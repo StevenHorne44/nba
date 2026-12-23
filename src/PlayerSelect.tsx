@@ -1,4 +1,3 @@
-import "./App.css";
 import type { Player } from "./types";
 import blankPerson from "./images/blank-person.png";
 
@@ -11,33 +10,33 @@ interface PlayerSelectProps {
 export function PlayerSelect({ player, onDelete }: PlayerSelectProps) {
   if (!player) {
     return (
-      <div className="playerCard">
-        <div className="playerName">Pick Team Member</div>
+      <div className="m-2 min-w-36 flex-1 rounded-lg border border-gray-300 bg-white p-4 text-gray-900 shadow-sm">
+        <div className="mb-3 h-6 overflow-hidden font-bold">Pick Team Member</div>
 
-        <div className="playerHeader">
-          <img className="playerHeadshot" src={blankPerson} />
-          <div className="playerBasicInfo">
-            <h4>#</h4>
+        <div className="mb-3 flex items-start gap-3">
+          <img className="h-[60px] w-[60px] rounded-full border-2 border-gray-200 object-cover" src={blankPerson} alt="" />
+          <div>
+            <h4 className="m-0 text-lg text-blue-600">#</h4>
           </div>
         </div>
-        <div className="playerDetails">
-          <div className="detailRow">
-            <span className="detailLabel">Position:</span>
-            <span className="detailValue"> - </span>
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center justify-between gap-2 border-b border-gray-100 py-1 last:border-0">
+            <span className="text-sm font-semibold text-gray-600">Position:</span>
+            <span className="text-sm"> - </span>
           </div>
-          <div className="detailRow">
-            <span className="detailLabel">Height:</span>
-            <span className="detailValue"> --- </span>
-            <span className="detailLabel">Weight:</span>
-            <span className="detailValue"> --- </span>
+          <div className="flex items-center justify-between gap-2 border-b border-gray-100 py-1 last:border-0">
+            <span className="text-sm font-semibold text-gray-600">Height:</span>
+            <span className="text-sm">---</span>
+            <span className="text-sm font-semibold text-gray-600">Weight:</span>
+            <span className="text-sm">---</span>
           </div>
-          <div className="detailRow">
-            <span className="detailLabel">PPG:</span>
-            <span className="detailValue"> --- </span>
-            <span className="detailLabel">APG:</span>
-            <span className="detailValue"> --- </span>
-            <span className="detailLabel">RPG:</span>
-            <span className="detailValue"> --- </span>
+          <div className="flex items-center justify-between gap-2 border-b border-gray-100 py-1 last:border-0">
+            <span className="text-sm font-semibold text-gray-600">PPG:</span>
+            <span className="text-sm">---</span>
+            <span className="text-sm font-semibold text-gray-600">APG:</span>
+            <span className="text-sm">---</span>
+            <span className="text-sm font-semibold text-gray-600">RPG:</span>
+            <span className="text-sm">---</span>
           </div>
         </div>
       </div>
@@ -45,72 +44,52 @@ export function PlayerSelect({ player, onDelete }: PlayerSelectProps) {
   }
 
   return (
-    <div className="playerCard">
-      <button onClick={onDelete} className="deleteButton"><span className="material-icons delete-button">delete</span></button>
-      <div className="playerName">
-        {player.fullname}
+    <div className="m-2 min-w-36 flex-1 rounded-lg border border-gray-300 bg-white p-4 text-gray-900 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+      <div className="mb-3 flex h-6 items-center justify-between gap-2 overflow-hidden">
+        <div className="truncate font-bold">{player.fullname}</div>
+        <button
+          onClick={onDelete}
+          className="shrink-0 rounded px-1 text-gray-700 hover:bg-gray-100"
+          aria-label={`Remove ${player.fullname}`}
+        >
+          <span className="material-icons">delete</span>
+        </button>
       </div>
-      <div className="playerHeader">
+      <div className="mb-3 flex items-start gap-3">
         <img
           src={player.faceimg || blankPerson}
           alt={`${player.fullname} headshot`}
-          className="playerHeadshot"
+          className="h-[60px] w-[60px] rounded-full border-2 border-gray-200 object-cover"
           onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
             (e.target as HTMLImageElement).style.display = 'none';
           }}
         />
 
-        <div className="playerBasicInfo">
-          <h4>#{player.jersey}</h4>
+        <div>
+          <h4 className="m-0 text-lg text-blue-600">#{player.jersey}</h4>
         </div>
       </div>
-      <div className="playerDetails">
-        <div className="detailRow">
-          <span className="detailLabel">Position:</span>
-          <span className="detailValue">{player.position} </span>
+      <div className="flex flex-col gap-1.5">
+        <div className="flex items-center justify-between gap-2 border-b border-gray-100 py-1 last:border-0">
+          <span className="text-sm font-semibold text-gray-600">Position:</span>
+          <span className="text-sm">{player.position}</span>
         </div>
-        <div className="detailRow">
-          <span className="detailLabel">Height:</span>
-          <span className="detailValue">{player.height}</span>
-          <span className="detailLabel">Weight:</span>
-          <span className="detailValue">{player.weight}</span>
+        <div className="flex items-center justify-between gap-2 border-b border-gray-100 py-1 last:border-0">
+          <span className="text-sm font-semibold text-gray-600">Height:</span>
+          <span className="text-sm">{player.height}</span>
+          <span className="text-sm font-semibold text-gray-600">Weight:</span>
+          <span className="text-sm">{player.weight}</span>
         </div>
         
-        <div className="detailRow">
-          <span className="detailLabel">PPG:</span>
-          <span className="detailValue">{player.ppg}</span>
-          <span className="detailLabel">APG:</span>
-          <span className="detailValue">{player.apg}</span>
-          <span className="detailLabel">RPG:</span>
-          <span className="detailValue">{player.rpg}</span>
+        <div className="flex items-center justify-between gap-2 border-b border-gray-100 py-1 last:border-0">
+          <span className="text-sm font-semibold text-gray-600">PPG:</span>
+          <span className="text-sm">{player.ppg}</span>
+          <span className="text-sm font-semibold text-gray-600">APG:</span>
+          <span className="text-sm">{player.apg}</span>
+          <span className="text-sm font-semibold text-gray-600">RPG:</span>
+          <span className="text-sm">{player.rpg}</span>
         </div>
       </div>
     </div>
   );
 }
-
-// export function PlayerSelect({ player, onDelete }: PlayerSelectProps) {
-//   if (!player) {
-//     return (
-//       <div className="player-profile-empty">
-//         <img src={blankPerson} />
-//         <h5>Empty Slot</h5>
-//       </div>
-//     );
-//   }
-
-//   return (
-//     <div className="player-profile">
-//       {player.faceimg ? <img src={player.faceimg} alt={player.fullname} /> : <img src={blankPerson} />}
-//       <ul className="player-details">
-//         <li> {player.fullname}</li>
-//         <li> {player.height}</li>
-//         <li> {player.weight}</li>
-//       </ul>
-//       <button onClick={onDelete}>
-//         {" "}
-//         <span className="material-icons delete-button">delete</span> Delete{" "}
-//       </button>
-//     </div>
-//   );
-// }

@@ -1,4 +1,3 @@
-import "./App.css";
 import { PlayerSelect } from "./PlayerSelect";
 import type { Player, MadeTeam } from "./types";
 import { getAllTeams, createTeam, updateTeam, deleteTeam } from "./getAllTeams";
@@ -27,10 +26,7 @@ function DroppableSlot({
   return (
     <div
       ref={ref}
-      style={{
-        outline: isDropTarget ? "4px solid black" : undefined,
-        borderRadius: "8px",
-      }}
+      className={`min-w-36 flex-1 rounded-lg ${isDropTarget ? "outline-4 outline-black" : ""}`}
     >
       {children}
     </div>
@@ -145,9 +141,10 @@ export default function TeamSelection({selectedPlayers, setSelectedPlayers, remo
 
 
   return (
-    <div className="team-selection">
-      <div>
+    <section className="m-4 mb-2 flex shrink-0 flex-col gap-3 rounded-xl border-[3px] border-black bg-red-600 p-4 text-white">
+      <div className="flex flex-wrap gap-2">
         <select
+          className="rounded border border-gray-300 bg-white px-3 py-2 text-gray-900"
           disabled={newTeam}
           value={selectedTeamName}
           onChange={(e) => handleTeamChange(e.target.value)}
@@ -161,15 +158,25 @@ export default function TeamSelection({selectedPlayers, setSelectedPlayers, remo
             </option>
           ))}
         </select>
-        <button onClick={handleNew} disabled={newTeam}>
+        <button
+          className="rounded bg-black px-4 py-2 font-semibold text-white enabled:hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
+          onClick={handleNew}
+          disabled={newTeam}
+        >
           New
         </button>
       </div>
 
+      {error && (
+        <p role="alert" className="m-0 rounded bg-white p-2 text-red-700">
+          {error}
+        </p>
+      )}
 
-      <h3 style={{ textAlign: "center" }}>
+      <h3 className="m-0 text-center text-lg font-semibold">
         Team Name:{" "}
         <input
+          className="max-w-full rounded border border-gray-300 bg-white px-2 py-1 font-normal text-gray-900"
           value={newTeam ? newTeamName : selectedTeamName}
           onChange={(e) =>
             newTeam ? setNewTeamName(e.target.value) : setSelectedTeamName(e.target.value)
@@ -178,7 +185,7 @@ export default function TeamSelection({selectedPlayers, setSelectedPlayers, remo
       </h3>
 
 
-      <div className="team-select">
+      <div className="flex flex-wrap items-stretch gap-2">
         {selectedPlayers.map((player, idx) => (
           <DroppableSlot key={idx} index={idx }>
             <PlayerSelect key={idx} player={player} onDelete={() => removePlayer(idx)} />
@@ -186,21 +193,43 @@ export default function TeamSelection({selectedPlayers, setSelectedPlayers, remo
         ))}
 
 
-        <div>
+        <div className="flex min-w-36 flex-col gap-3">
           <TeamTotals selectedPlayers={selectedPlayers} />
           {newTeam ? (
-            <div>
-              <button onClick={handleCancelNewTeam}>CANCEL</button>
-              <button disabled={!newTeamName} onClick={handleAddTeam}>ADD</button>
+            <div className="flex gap-2">
+              <button
+                className="rounded bg-gray-200 px-3 py-2 font-semibold text-gray-900 hover:bg-gray-300"
+                onClick={handleCancelNewTeam}
+              >
+                CANCEL
+              </button>
+              <button
+                className="rounded bg-black px-3 py-2 font-semibold text-white enabled:hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
+                disabled={!newTeamName}
+                onClick={handleAddTeam}
+              >
+                ADD
+              </button>
             </div>
           ) : (
-            <div>
-              <button onClick={handleDeleteTeam}>DELETE</button>
-              <button disabled={!selectedTeamName} onClick={handleSaveTeam}>SAVE</button>
+            <div className="flex gap-2">
+              <button
+                className="rounded bg-gray-200 px-3 py-2 font-semibold text-gray-900 hover:bg-gray-300"
+                onClick={handleDeleteTeam}
+              >
+                DELETE
+              </button>
+              <button
+                className="rounded bg-black px-3 py-2 font-semibold text-white enabled:hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
+                disabled={!selectedTeamName}
+                onClick={handleSaveTeam}
+              >
+                SAVE
+              </button>
             </div>
           )}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
