@@ -16,6 +16,8 @@ export interface Player {
   ppg: number
   rpg: number
   apg: number
+  spg: number
+  bpg: number
 }
 
 export interface MadeTeam {

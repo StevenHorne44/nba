@@ -37,6 +37,8 @@ export async function getRoster(abbre: string) {
         ppg: 0,
         rpg: 0,
         apg: 0,
+        spg: 0,
+        bpg: 0,
       })) || [];
       return players;
   } catch (error) {

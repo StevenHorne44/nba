@@ -23,6 +23,8 @@ type SortKey =
   | "ppg"
   | "apg"
   | "rpg"
+  | "spg"
+  | "bpg"
 
 const sortableColumns: { key: SortKey; label: string }[] = [
   { key: "fullname", label: "Full Name" },
@@ -33,6 +35,8 @@ const sortableColumns: { key: SortKey; label: string }[] = [
   { key: "ppg", label: "PPG" },
   { key: "rpg", label: "RPG" },
   { key: "apg", label: "APG" },
+  { key: "spg", label: "SPG" },
+  { key: "bpg", label: "BPG" },
 ];
 
 function PlayerRow({ player, onAddPlayer }: PlayerRowProps) {
@@ -61,6 +65,8 @@ function PlayerRow({ player, onAddPlayer }: PlayerRowProps) {
       <td>{player.ppg || '-'}</td>
       <td>{player.rpg || '-'}</td>
       <td>{player.apg || '-'}</td>
+      <td>{player.spg || '-'}</td>
+      <td>{player.bpg || '-'}</td>
       <td>
         <button
           className="rounded px-2 py-1 text-gray-900 hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50"
@@ -112,7 +118,7 @@ export default function TeamRoster({ playerDetails, onAddPlayer }: TeamRosterPro
       <table className="min-w-[720px] w-full table-fixed border-collapse text-center text-sm">
         <thead className="sticky top-0 bg-blue-600 text-white">
           <tr>
-            <th className="p-2"></th>
+            <th className="p-1"></th>
 
             {sortableColumns.map(({ key, label }) => (
               <th
