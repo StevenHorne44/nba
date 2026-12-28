@@ -33,9 +33,9 @@ export function PlayerSelect({ player, onDelete }: PlayerSelectProps) {
           <div className="flex items-center justify-between gap-2 border-b border-gray-100 py-1 last:border-0">
             <span className="text-sm font-semibold text-gray-600">PPG:</span>
             <span className="text-sm">---</span>
-            <span className="text-sm font-semibold text-gray-600">APG:</span>
-            <span className="text-sm">---</span>
             <span className="text-sm font-semibold text-gray-600">RPG:</span>
+            <span className="text-sm">---</span>
+            <span className="text-sm font-semibold text-gray-600">APG:</span>
             <span className="text-sm">---</span>
           </div>
         </div>
@@ -84,10 +84,10 @@ export function PlayerSelect({ player, onDelete }: PlayerSelectProps) {
         <div className="flex items-center justify-between gap-2 border-b border-gray-100 py-1 last:border-0">
           <span className="text-sm font-semibold text-gray-600">PPG:</span>
           <span className="text-sm">{player.ppg}</span>
-          <span className="text-sm font-semibold text-gray-600">APG:</span>
-          <span className="text-sm">{player.apg}</span>
           <span className="text-sm font-semibold text-gray-600">RPG:</span>
           <span className="text-sm">{player.rpg}</span>
+          <span className="text-sm font-semibold text-gray-600">APG:</span>
+          <span className="text-sm">{player.apg}</span>
         </div>
       </div>
     </div>

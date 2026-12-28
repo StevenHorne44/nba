@@ -1,22 +1,44 @@
 import type { Player } from "./types";
 import blankPerson from './images/blank-person.png'
 import { useDraggable } from "@dnd-kit/react";
+import { useState } from "react"
 
 interface TeamRosterProps {
-    playerDetails: Player[];
-    onAddPlayer?: (player: Player) => void;
+  playerDetails: Player[];
+  onAddPlayer?: (player: Player) => void;
 }
 
 interface PlayerRowProps {
   player: Player;
-  onAddPlayer?:( player:Player) => void
+  onAddPlayer?: (player: Player) => void
 
 }
 
-function PlayerRow({ player, onAddPlayer}: PlayerRowProps) {
+type SortKey =
+  | "fullname"
+  | "height"
+  | "weight"
+  | "jersey"
+  | "position"
+  | "ppg"
+  | "apg"
+  | "rpg"
+
+const sortableColumns: { key: SortKey; label: string }[] = [
+  { key: "fullname", label: "Full Name" },
+  { key: "height", label: "Height" },
+  { key: "weight", label: "Weight" },
+  { key: "jersey", label: "Jersey" },
+  { key: "position", label: "Position" },
+  { key: "ppg", label: "PPG" },
+  { key: "rpg", label: "RPG" },
+  { key: "apg", label: "APG" },
+];
+
+function PlayerRow({ player, onAddPlayer }: PlayerRowProps) {
   const { ref } = useDraggable({
     id: player.fullname, // Must be unique per row
-    data: { player },  
+    data: { player },
     disabled: player.isPlayerSelected,
   });
   return (
@@ -37,8 +59,8 @@ function PlayerRow({ player, onAddPlayer}: PlayerRowProps) {
       <td>{player.jersey || '-'}</td>
       <td>{player.position || '-'}</td>
       <td>{player.ppg || '-'}</td>
-      <td>{player.apg || '-'}</td>
       <td>{player.rpg || '-'}</td>
+      <td>{player.apg || '-'}</td>
       <td>
         <button
           className="rounded px-2 py-1 text-gray-900 hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50"
@@ -57,25 +79,69 @@ function PlayerRow({ player, onAddPlayer}: PlayerRowProps) {
 }
 
 export default function TeamRoster({ playerDetails, onAddPlayer }: TeamRosterProps) {
+  const [sortKey, setSortKey] = useState<SortKey>("fullname");
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
+
+  function handleSort(key: SortKey) {
+    if (key === sortKey) {
+      setSortDirection((direction) => direction === "asc" ? "desc" : "asc");
+    } else {
+      setSortKey(key);
+      setSortDirection("desc");
+    }
+  }
+
+  const sortedPlayerDetails = [...playerDetails].sort((a, b) => {
+    const aValue = a[sortKey];
+    const bValue = b[sortKey];
+
+    const comparison =
+      typeof aValue === "number" && typeof bValue === "number"
+        ? aValue - bValue
+        : String(aValue ?? "").localeCompare(String(bValue ?? ""), undefined, {
+          numeric: true,
+          sensitivity: "base",
+        });
+
+    return sortDirection === "asc" ? comparison : -comparison;
+  });
+
+
   return (
     <div className="h-full w-full overflow-auto">
       <table className="min-w-[720px] w-full table-fixed border-collapse text-center text-sm">
         <thead className="sticky top-0 bg-blue-600 text-white">
           <tr>
             <th className="p-2"></th>
-            <th className="p-2">Full Name</th>
-            <th className="p-2">Height</th>
-            <th className="p-2">Weight</th>
-            <th className="p-2">Jersey</th>
-            <th className="p-2">Position</th>
-            <th className="p-2">PPG</th>
-            <th className="p-2">APG</th>
-            <th className="p-2">RPG</th>
+
+            {sortableColumns.map(({ key, label }) => (
+              <th
+                key={key}
+                className="p-2"
+                aria-sort={
+                  sortKey === key
+                    ? sortDirection === "asc" ? "ascending" : "descending"
+                    : "none"
+                }
+              >
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-1 hover:underline"
+                  onClick={() => handleSort(key)}
+                >
+                  {label}
+                  <span aria-hidden="true">
+                    {sortKey === key ? (sortDirection === "asc" ? "▲" : "▼") : "↕"}
+                  </span>
+                </button>
+              </th>
+            ))}
+
             <th className="p-2">Add</th>
           </tr>
         </thead>
         <tbody>
-          {playerDetails.map((player) => (
+          {sortedPlayerDetails.map((player) => (
             <PlayerRow
               key={player.fullname}
               player={player}
