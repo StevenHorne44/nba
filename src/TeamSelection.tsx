@@ -150,7 +150,7 @@ export default function TeamSelection({selectedPlayers, setSelectedPlayers, remo
           onChange={(e) => handleTeamChange(e.target.value)}
         >
           <option value="" disabled>
-            --- Select a team ---
+            --- My saved teams ---
           </option>
           {teams.map((team) => (
             <option key={team.Id} value={team.TeamName}>

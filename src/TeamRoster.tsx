@@ -52,9 +52,9 @@ function PlayerRow({ player, onAddPlayer }: PlayerRowProps) {
     >
       <td>
         {player.faceimg ? (
-          <img src={player.faceimg} alt={player.fullname} className="h-10 w-10 rounded-full object-cover" />
+          <img src={player.faceimg} alt={player.fullname} className="h-15 w-15 rounded-full object-cover" />
         ) : (
-          <img src={blankPerson} alt="" className="h-10 w-10 rounded-full object-cover" />
+          <img src={blankPerson} alt="" className="h-15 w-15 rounded-full object-cover" />
         )}
       </td>
       <td>{player.fullname}</td>

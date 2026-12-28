@@ -50,7 +50,7 @@ export default function PlayerSelector({ selectedPlayers, setSelectedPlayers }: 
     }
 
     return (
-        <section className="m-4 mt-2 grid min-h-0 flex-1 grid-cols-[minmax(10rem,1fr)_minmax(0,3fr)] grid-rows-[3rem_minmax(0,1fr)] overflow-hidden rounded-xl border-[3px] border-black bg-blue-600 p-4 text-white">
+        <section className="m-4 mt-2 grid min-h-0 flex-1 grid-cols-[minmax(10rem,1fr)_minmax(0,3fr)] gap-x-16 grid-rows-[3rem_minmax(0,1fr)] overflow-hidden rounded-xl border-[3px] border-black bg-blue-600 p-4 text-white">
             <h3 className="col-span-2 m-0 text-lg font-semibold">Player Selector</h3>
             <div className="flex min-h-0 flex-col overflow-hidden">
                 <SearchBar search={search} setSearch={setSearch} />
