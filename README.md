@@ -1,17 +1,41 @@
-# React + TypeScript + Vite
+# NBA Team Picker
 
-NBA App 
+Build your own five-player NBA team using real teams and players from ESPN's API.
 
-I created using following languages
-- TypeScript
-- Python
-- HTML/CSS
-- React
+## Features
+- Browse all NBA teams and their rosters
+- Sort players by height, weight, position and stats
+- Pick five players and see your team totals
+- Save and delete teams
 
-The app uses the NBA ESPN api to get the approriate teams and players. User can then make their own team by picking their five.
+## Built with
+- React, TypeScript, Vite and Tailwind CSS (frontend)
+- Python (backend)
 
-App runs when 
-api.py is run (in src ) and then npm run dev (nba folder) is ran in seperate terminals.
+## Running locally
 
-python3 api.py 
-npm run dev 
+### Prerequisites
+- Node.js and npm
+- Python 3
+
+### 1. Clone and install
+```bash
+git clone https://github.com/<your-username>/<repo-name>.git
+cd <repo-name>/nba
+npm install
+pip install -r requirements.txt
+```
+
+### 2. Start the backend
+```bash
+cd src
+python3 api.py
+```
+
+### 3. Start the frontend
+In a second terminal, from the `nba` folder:
+```bash
+npm run dev
+```
+
+Then open http://localhost:5173.
