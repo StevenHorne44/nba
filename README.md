@@ -1,4 +1,5 @@
 # NBA Team Picker
+<img width="1470" height="843" alt="Screenshot 2026-12-30 at 14 42 47" src="https://github.com/user-attachments/assets/aa7ec10f-ba57-4e01-b9ff-57023ae08bea" />
 
 Build your own five-player NBA team using real teams and players from ESPN's API.
 
